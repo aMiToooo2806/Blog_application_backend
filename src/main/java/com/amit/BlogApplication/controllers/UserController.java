@@ -33,14 +33,12 @@ public class UserController {
     }
 
     @Operation(summary = "Create/Register user",
-            description = "Creates a new user with default ROLE_USER. (ADMIN/USER allowed in your security rules)")
+            description = "Creates a new user with default ROLE_USER.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "User created successfully",
                     content = @Content(schema = @Schema(implementation = UserDto.class))),
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
-            @ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content)
     })
-    @PreAuthorize("hasAnyRole('ADMIN','USER')")
     @PostMapping("/create")
     public ResponseEntity<UserDto> createUser(@Valid @RequestBody UserDto userDto) {
         UserDto createdUser = userService.createUser(userDto);

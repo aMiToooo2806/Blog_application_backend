@@ -17,7 +17,8 @@ import java.util.Set;
 @Schema(name = "UserDto", description = "User payload")
 public class UserDto {
 
-    @Schema(example = "1")
+
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private int id;
 
     @NotEmpty
